@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: erp-backend
+  datasource:
+    url: ${ERP_DB_URL:jdbc:postgresql://localhost:5432/erp}
+    username: ${ERP_DB_USER:erp}
+    password: ${ERP_DB_PASSWORD:erp}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+      hibernate.jdbc.batch_size: 50
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${ERP_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  api-docs:
+    enabled: ${ERP_API_DOCS:true}
+  swagger-ui:
+    enabled: ${ERP_API_DOCS:true}
+
+erp:
+  # HMAC key for access tokens (32+ characters). When empty a random key is generated at each start.
+  jwt-secret: ${ERP_JWT_SECRET:}
+  access-token-minutes: 15
+  refresh-token-days: 7
+  # Set to true when the site is served over HTTPS.
+  secure-cookies: ${ERP_SECURE_COOKIES:false}
+  # Password of the first "admin" user. When empty a random one is generated and logged once.
+  admin-password: ${ERP_ADMIN_PASSWORD:}
+  # Loads sample company data and demo logins into an empty database. Never enable in production.
+  demo-data: ${ERP_DEMO_DATA:false}
