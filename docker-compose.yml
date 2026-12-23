@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: erp
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp -d erp"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: backend
+    environment:
+      ERP_DB_URL: jdbc:postgresql://db:5432/erp
+      ERP_DB_USER: erp
+      ERP_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      ERP_JWT_SECRET: ${ERP_JWT_SECRET:-}
+      ERP_DEMO_DATA: ${ERP_DEMO_DATA:-false}
+      ERP_ADMIN_PASSWORD: ${ERP_ADMIN_PASSWORD:-}
+      ERP_SECURE_COOKIES: ${ERP_SECURE_COOKIES:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: frontend
+    # Only reachable from this computer. Put an HTTPS proxy in front to publish it.
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db-data:

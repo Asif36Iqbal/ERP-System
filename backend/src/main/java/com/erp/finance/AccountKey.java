@@ -1,0 +1,8 @@
+package com.erp.finance;
+
+/** Accounts that automatic postings use; they are found by key, so their code and name may be changed. */
+public enum AccountKey {
+    BANK, ACCOUNTS_RECEIVABLE, INVENTORY, WORK_IN_PROGRESS, INPUT_TAX,
+    ACCOUNTS_PAYABLE, GOODS_RECEIVED_NOT_INVOICED, OUTPUT_TAX, WAGES_PAYABLE, PAYROLL_TAX_PAYABLE,
+    OPENING_BALANCE, SALES, COST_OF_GOODS_SOLD, INVENTORY_ADJUSTMENT, OVERHEAD_APPLIED, SALARIES, PURCHASED_SERVICES
+}

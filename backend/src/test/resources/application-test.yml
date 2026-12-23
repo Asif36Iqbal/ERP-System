@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${ERP_TEST_DB_URL:jdbc:postgresql://localhost:5432/erp_test}
+  flyway:
+    clean-disabled: false
+erp:
+  jwt-secret: test-secret-test-secret-test-secret-1234
+  admin-password: admin-password
+  demo-data: false

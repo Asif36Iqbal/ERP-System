@@ -1,0 +1,5 @@
+package com.erp.inventory;
+
+public enum MovementType {
+    OPENING, ADJUSTMENT, TRANSFER, RECEIPT, SHIPMENT, PRODUCTION_ISSUE, PRODUCTION_RETURN, PRODUCTION_OUTPUT
+}
